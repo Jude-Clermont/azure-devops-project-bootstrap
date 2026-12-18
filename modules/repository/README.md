@@ -1,0 +1,3 @@
+# Repository starter
+
+The [root](../../main.tf) calls this module once per repository with a project ID, unique name and reviewer count. It returns the remote URL. Configure the organisation's initial branch as main before provisioning. Two sequential file commits avoid competing writes to the same branch. Terraform then registers a YAML build and applies an independent reviewer policy. The pipeline checks the checkout on main and can be queued manually. It is not a required PR build. Team edits to the starter content are ignored after creation. Keep both files present or remove their state bindings in a reviewed handover before deleting them.

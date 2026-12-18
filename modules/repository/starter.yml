@@ -1,0 +1,14 @@
+trigger:
+  branches:
+    include: [main]
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+    persistCredentials: false
+  - bash: |
+      set -euo pipefail
+      test -s START-HERE.md
+      test -s azure-pipelines.yml
+      git rev-parse --verify HEAD
+    displayName: Verify the repository checkout and starter files
